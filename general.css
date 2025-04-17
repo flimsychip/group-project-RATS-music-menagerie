@@ -6,8 +6,13 @@
     text-align: center;
 }
 
-header, nav {
+header, nav, .column {
     background-color: var(--bgColor);
+}
+
+.column {
+    float: left;
+    width: 33.33%;
 }
 
 a:link, a:visited, a:hover, a:active {
