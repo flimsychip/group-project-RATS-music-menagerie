@@ -1,0 +1,11 @@
+:root {
+    --bgColor: #a1c9f8;
+}
+
+* {
+    text-align: center;
+}
+
+header, nav {
+    background-color: var(--bgColor);
+}
