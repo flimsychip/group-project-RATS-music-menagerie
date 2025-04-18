@@ -10,31 +10,37 @@
 
 </head>
 
-<header>
-    <!-- INSERT LOGO HERE; SIDEBAR HERE; LOGIN HERE-->
-    <img id="mainLogo" src="../ASSETS/RAT-LOGO.png" alt="RATS Logo">
-</header>
-
-<br>
-
-<nav class="highlight"> 
-    <a href="index.html"><strong>Home</strong></a> - 
-    <a href="history.html">History</a> - 
-    <a href="FAQ.html">FAQ</a> - 
-    <a href="about.html">About</a>
-</nav>
-
-<div class="dropdown">
-    <button class="dropbtn">v</button>
-    <div class="dropdown-content">
-        <a href="#">Song</a>
-        <a href="#">Artist</a>
-        <a href="#">Genre</a>
+<body>
+    <div class="navbar">
+        <div class="menu-icon">&#9776;</div>
+        <img class="logo" src="../ASSETS/RAT-LOGO.png">
+        <div class="login-button"><a href="login.html">Log in / Sign up</a></div>
     </div>
-</div>
-<form>
+    
+    <div class="nav-links">
+        <a href="index.html" class="active">HOME</a>
+        <a href="history.html">HISTORY</a>
+        <a href="#">RANDOM</a>
+        <a href="FAQ.html">FAQ</a>
+        <a href="about.html">ABOUT</a>
+    </div>
+
+<!--<form>
     <input type="text" id="search">
     <button type="submit">Search</button>
-</form>
+</form>-->
+<div class="search-bar">
+    <div class="dropdown">
+        <button class="dropbtn">v</button>
+        <div class="dropdown-content">
+            <a href="#">Song</a>
+            <a href="#">Artist</a>
+            <a href="#">Genre</a>
+        </div>
+    </div>
+    <input type="text" placeholder="Search...">
+    <button class="GOTO" type="submit">&#8680;</button>   <!-- unicode arrow -->
+</div>
+</body>
 
 </html>
