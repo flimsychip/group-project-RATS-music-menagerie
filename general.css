@@ -28,7 +28,7 @@ a:link, a:visited, a:hover, a:active {
 
 /* FROM W3 SCHOOLS */
 .dropbtn {
-  background-color: #4CAF50;
+  background-color: #84bdfe;
   color: white;
   padding: 16px;
   font-size: 16px;
@@ -64,14 +64,14 @@ a:link, a:visited, a:hover, a:active {
 }
 
 .dropdown:hover .dropbtn {
-  background-color: #3e8e41;
+  background-color: #388ae8;
 }
 
 /*did a lot of copy pasting from old prjects and looking stuff up cuz css issa wonky boi */
 /*also no braincell am sowwy */
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: "Crimson Text", serif;
   margin: 0;
   padding: 0;
 }
@@ -168,7 +168,7 @@ body {
   padding: 20px 10%;
 }
 
-li {
+.li {
   margin: 5%;
 }
 
