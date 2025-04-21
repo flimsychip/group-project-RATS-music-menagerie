@@ -67,6 +67,10 @@ a:link, a:visited, a:hover, a:active {
   background-color: #388ae8;
 }
 
+.GOTO {
+  font-size: 30px;
+}
+
 /*did a lot of copy pasting from old prjects and looking stuff up cuz css issa wonky boi */
 /*also no braincell am sowwy */
 
@@ -104,6 +108,7 @@ body {
 }
 
 .nav-links {
+  font-family: "Sarala", sans-serif;
   text-align: center;
   margin: 20px 0;
 }
