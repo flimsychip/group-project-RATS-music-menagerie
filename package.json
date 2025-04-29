@@ -1,0 +1,26 @@
+{
+  "name": "group-project-rats",
+  "version": "1.0.0",
+  "description": "This is a GROUP assignment.  Get the starting repository here.",
+  "main": "server317.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CSC317-S25/group-project-RATS.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/CSC317-S25/group-project-RATS/issues"
+  },
+  "homepage": "https://github.com/CSC317-S25/group-project-RATS#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "body-parser": "^2.2.0",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.1"
+  }
+}
