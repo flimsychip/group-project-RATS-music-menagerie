@@ -1,23 +1,13 @@
-const accessToken = 'BQBtGQ99s5cPdaaCTCXv0fJb1_pnMB-Ksd0lO4hxmHuPxa1X0OMDowPn7PnqmJU-2MrXO0gRgl1a5BpVQjlwN6ymMroDi0tnQpskx1LxjbzTWjHqgvG0VGzh7dXm5vFWEIP-D4cz7J6wEiRUY9DLmI96YRMw92RuTIMyEFoPTblGmW1QmWju-I9YA8OouZqY0avDzGnjIxcvjwJUm8LHoXJFGV_tPvkquKAT9yS4ZBP9NBfOz8IGmg6SGZsIk6iUNN5j52tlv7jpt2BwKu6iVcQBVZdqyMUIq3GgAGpiOekZ5DA';
-
 document.getElementById('search-form')
   .addEventListener('submit', async () => {
     const query = document.getElementById('search-input').value.trim();
-    const type  = document.getElementById('search-type').value;
-    const url   = `https://api.spotify.com/v1/search`
-                + `?q=${encodeURIComponent(query)}`
-                + `&type=${type}`
-                + `&limit=10`;
+    const type  = document.getElementById('search-type').value;              
 
     document.getElementById('results').innerHTML = '<li>Loading…</li>';
 
     try {
-      const res = await fetch(url, {
-        headers: { 'Authorization': `Bearer ${accessToken}` }
-      });
-      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-      const data = await res.json();
-      const items = data[`${type}s`].items;
+      const res = await fetch(`/search?q=${encodeURIComponent(query)}&type=${type}`);
+      const items = await res.json();
 
       const list = items.map(item => {
         if (type === 'album') {
