@@ -1,5 +1,7 @@
 document.getElementById('search-form')
-  .addEventListener('submit', async () => {
+  .addEventListener('submit', async (event) => {
+    event.preventDefault();
+
     const query = document.getElementById('search-input').value.trim();
     const type  = document.getElementById('search-type').value;              
 
@@ -19,7 +21,6 @@ document.getElementById('search-form')
                     <small>by ${artists} (${item.release_date})</small>
                   </li>`;
         } else {
-          // track
           const artists = item.artists.map(a => a.name).join(', ');
           return `<li>
                     <a href="${item.external_urls.spotify}" target="_blank">

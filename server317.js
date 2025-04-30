@@ -1,55 +1,27 @@
+// set up express server + imports + env
 const express = require('express');
-const path = require('path');
 const fetch = require('node-fetch');
-const refreshAccessToken = require('./refreshAccessToken');
-require('dotenv').config();
-
-// const fs = require('fs'); (what is this)
-
+const path = require('path');
 const app = express();
-const port = 3000;
-const StaticDirectory = path.join(__dirname, 'public');
+const port = 8253; // idk this is my port idk how we handle this - allie
+const refreshAccessToken = require('./refreshAccessToken');
 
+require('dotenv').config();
 let accessToken = process.env.SPOTIFY_ACCESS_TOKEN;
-
-app.use(express.static(StaticDirectory));
-
-app.listen(port, () => {
-    console.log(`Listening on http://localhost:${port}/`);
-});
-
-// REFRESHING ACCESS TOKEN
-
-const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN;
+const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN; // NEEDS TO BE ADDED
 const clientId = process.env.SPOTIFY_CLIENT_ID;
 const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
 
-async function makeSpotifyRequest() {
-  const response = await fetch('https://api.spotify.com/v1/me', {
-    headers: {
-      Authorization: `Bearer ${accessToken}`
-    }
-  });
+// serve from public
+app.use(express.static(path.join(__dirname, 'public')));
 
-  if (response.status === 401) {
-    // Token expired — refresh it
-    console.log('Access token expired. Refreshing...');
-    const newToken = await refreshAccessToken(refreshToken, clientId, clientSecret);
-    if (newToken) {
-      accessToken = newToken;
-      return makeSpotifyRequest(); // Retry request
-    } else {
-      console.error('Failed to refresh access token');
-    }
-  } else {
-    const data = await response.json();
-    console.log(data);
-  }
-}
+// const fs = require('fs'); (what is this) (is this filestream -- if so we don't need?)
 
-//makeSpotifyRequest(); // set up endpoint 
+app.listen(port, 'localhost', () => {
+  console.log(`Listening on http://localhost:${port}/`);
+});
 
-
+// search route
 app.get('/search', async (req, res) => {
     const { q, type } = req.query;
     const searchUrl = new URL('https://api.spotify.com/v1/search');
@@ -57,15 +29,29 @@ app.get('/search', async (req, res) => {
     searchUrl.searchParams.set('type', type);
     searchUrl.searchParams.set('limit', 10);
 
-    const apiRes = await fetch(searchUrl, {
+    // first request
+    let apiRes = await fetch(searchUrl, {
         headers: { 'Authorization': `Bearer ${accessToken}` }
     });
 
+    // token expired -- refresh it
+    if (apiRes.status === 401) {
+      console.log('Access token expired. Refreshing...');
+      const newToken = await refreshAccessToken(refreshToken, clientId, clientSecret);
+      if (!newToken) {
+        console.error('Failed to refresh access token');
+        return res.status(500).json({ error: 'Could not refresh token' });
+      }
+
+      accessToken = newToken;
+
+      // retry request
+      apiRes = await fetch(searchUrl, {
+        headers: { 'Authorization': `Bearer ${accessToken}` }
+      });
+    }
+
     const data = await apiRes.json();
     const key = type === 'album' ? 'albums' : 'tracks';
-    res.json(data[key].items);
+    res.json(data[key]?.items || []);
 })
-
-// END REFRESHING ACCESS TOKEN
-
-
