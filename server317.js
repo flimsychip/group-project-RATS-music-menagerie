@@ -1,21 +1,14 @@
-var message = 'CSC-317 startup template\n'
-         + 'This template uses nodeJS, express, and express.static\n';
+const express = require('express');
+const path = require('path');
 
-var port = 3000;
-var path = require('path');
-var express = require('express');
-var app = express();
-const fs = require('fs');
+const app = express();
+const port = 3000;
+const StaticDirectory = path.join(__dirname, 'public');
 
-var StaticDirectory = path.join(__dirname, 'public');
+// const fs = require('fs'); (what is this)
 
-app.use(express.static(StaticDirectory));
-// Set up a route for the home page
-
-
+// Set up a route for the home page (from template)
 
 app.listen(port, () => {
     console.log(`Listening on http://localhost:${port}/`);
 });
-
-console.log(message);
