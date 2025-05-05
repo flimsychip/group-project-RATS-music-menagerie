@@ -11,26 +11,31 @@ document.getElementById('search-form')
       const res = await fetch(`/search?q=${encodeURIComponent(query)}&type=${type}`);
       const items = await res.json();
 
-      const list = items.map(item => {
-        if (type === 'album') {
-          const artists = item.artists.map(a => a.name).join(', ');
-          return `<li>
-                    <a href="${item.external_urls.spotify}" target="_blank">
-                      🎵 ${item.name}
-                    </a><br/>
-                    <small>by ${artists} (${item.release_date})</small>
-                  </li>`;
-        } else {
-          const artists = item.artists.map(a => a.name).join(', ');
-          return `<li>
-                    <a href="${item.external_urls.spotify}" target="_blank">
-                      🎶 ${item.name}
-                    </a><br/>
-                    <small>by ${artists} — Album: ${item.album.name}</small>
-                  </li>`;
-        }
-      }).join('');
-      document.getElementById('results').innerHTML = list || '<li>No results found.</li>';
+      let list = '<li>No results found.</li>';
+
+      if (Array.isArray(items)) {
+        list = items.map(item => {
+          // FIX: WE WANT ALBUMS ARTISTS GENRES
+          if (type === 'album') {
+            const artists = item.artists.map(a => a.name).join(', ');
+            return `<li>
+                      <a href="${item.external_urls.spotify}" target="_blank">
+                        🎵 ${item.name}
+                      </a><br/>
+                      <small>by ${artists} (${item.release_date})</small>
+                    </li>`;
+          } else {
+            const artists = item.artists.map(a => a.name).join(', ');
+            return `<li>
+                      <a href="${item.external_urls.spotify}" target="_blank">
+                        🎶 ${item.name}
+                      </a><br/>
+                      <small>by ${artists} — Album: ${item.album.name}</small>
+                    </li>`;
+          }
+        }).join('');
+      } 
+      document.getElementById('results').innerHTML = list;
     } catch (err) {
       document.getElementById('results').innerHTML =
         `<li style="color: red;">Error: ${err.message}</li>`;
