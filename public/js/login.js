@@ -2,8 +2,8 @@ document.getElementById('login-submit-button').addEventListener('click', async (
     event.preventDefault();
     document.getElementById('login-submit-button').innerHTML = 'Logging in...';
     document.getElementById('login-submit-button').disabled = true;
-    const username = document.getElementById('username').value.trim();
-    const password = document.getElementById('password').value;
+    const username = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
 
     try {
         const res = await fetch('/auth/login', {
@@ -13,14 +13,16 @@ document.getElementById('login-submit-button').addEventListener('click', async (
         });
         const data = await res.json();
 
-        if (res.ok) {
+        if(res.ok) {
             // use jwt here to store login across reloads
-            document.getElementById('login-submit-button').textContent = 'Logged in!';
+            document.getElementById('login-submit-button').innerHTML = 'Logged in!';
             setTimeout(() => {
                 window.location.href = '/pages/user_profile';
             }, 1000);
+        } else {
+            document.getElementById('login-submit-button').innerHTML = data.message;
         }
-    } catch (err) {
+    } catch(err) {
         document.getElementById('login-submit-button').innerHTML = 'Log in';
         document.getElementById('login-submit-button').disabled = false;
         alert(`Error: ${err.message}`);
