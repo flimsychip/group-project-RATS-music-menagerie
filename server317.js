@@ -12,10 +12,15 @@ require('dotenv').config();
 const port = process.env.PORT;
 
 // middleware
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'))); // !!! make all links relative to public
 app.use(bodyParser.json());
 app.use('/auth', authRoutes);
 app.use('/search', searchRoutes);
+
+// so our files are nice and pretty :)
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'pages', 'index.html'));
+});
 
 app.listen(port, '0.0.0.0', () => {
   console.log(`Listening on http://csc317.rcc.at.sfsu.edu:${port}/`);
