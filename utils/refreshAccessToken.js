@@ -1,3 +1,6 @@
+// might have to ditch this and just get an access token for each demo... can't figure out how to get 
+// a refresh token from spotify :(
+
 const fetchRefresh = require('node-fetch');
 
 module.exports = async function(refreshToken, clientId, clientSecret) {

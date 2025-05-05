@@ -1,11 +1,9 @@
-document.getElementById('search-form')
-  .addEventListener('submit', async (event) => {
+document.getElementById('search-form').addEventListener('submit', async (event) => {
     event.preventDefault();
+    document.getElementById('results').innerHTML = '<li>Loading…</li>';
 
     const query = document.getElementById('search-input').value.trim();
     const type  = document.getElementById('search-type').value;              
-
-    document.getElementById('results').innerHTML = '<li>Loading…</li>';
 
     try {
       const res = await fetch(`/search?q=${encodeURIComponent(query)}&type=${type}`);
@@ -14,6 +12,8 @@ document.getElementById('search-form')
       let list = '<li>No results found.</li>';
 
       if (Array.isArray(items)) {
+        document.getElementById('search').style = 'display: none';
+        document.getElementById('landing').style = 'display: none';
         list = items.map(item => {
           // FIX: WE WANT ALBUMS ARTISTS GENRES
           if (type === 'album') {
@@ -37,10 +37,24 @@ document.getElementById('search-form')
       } 
       document.getElementById('results').innerHTML = list;
     } catch (err) {
-      document.getElementById('results').innerHTML =
-        `<li style="color: red;">Error: ${err.message}</li>`;
+      document.getElementById('results').innerHTML = `<li style="color: red;">Error: ${err.message}</li>`;
     }
   });
+
+document.getElementById('random').addEventListener('click', async (event) => {
+  event.preventDefault();
+  document.getElementById('results').innerHTML = '<li>Loading…</li>';
+
+  try {
+    const res = await fetch('/search/random');
+    const items = await res.json();
+
+    // FIX: do stuff
+    document.getElementById('results').innerHTML = '<li>not implemented yet</li>';
+  } catch (err) {
+    document.getElementById('results').innerHTML = `<li style="color: red;">Error: ${err.message}</li>`;
+  }
+});
 
 // Sign up Modal stuff may or may not work I sorry
 //   const signUpLink = document.getElementById('toggle-link');
@@ -69,6 +83,3 @@ document.getElementById('search-form')
 //   });
 
 // -------------------------------------------------------------------------------------------
-
-
-
