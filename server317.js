@@ -16,6 +16,7 @@ const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
 app.use(express.static(path.join(__dirname, 'public')));
 
 // const fs = require('fs'); (what is this) (is this filestream -- if so we don't need?)
+// ^^ this is just from the template; ignore/delete
 
 app.listen(port, 'localhost', () => {
   console.log(`Listening on http://localhost:${port}/`);
