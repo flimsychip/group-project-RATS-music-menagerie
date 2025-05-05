@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log In/ Sign up</title>
+  <link rel="stylesheet" href="/general.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarala:wght@400;700&family=Sriracha&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="navbar">
+    <div class="menu-icon">&#9776;</div>
+    <img class="logo" src="/imgs/RAT-LOGO.png">
+    <div class="login-button"><a href="/pages/login.html">Log in / Sign up</a></div>
+  </div>
+
+  <div class="nav-links">
+    <a href="/pages/index.html">HOME</a>
+    <a href="/pages/history.html">HISTORY</a>
+    <a href="#" id="random">RANDOM</a>
+    <a href="/pages/FAQ.html">FAQ</a>
+    <a href="/pages/about.html">ABOUT</a>
+  </div>
+
+  <div class="auth-container">
+    <h2 id="form-title">Sign up</h2>
+    <form id="login-form">
+      <label for="signup-email">Email</label>
+      <input type="email" id="signup-email" required>
+
+      <label for="signup-password">Create password</label>
+      <input type="password" id="signup-password" required>
+
+      <button type="submit" id="signup-submit-button">Sign up</button>
+    </form>
+    <p id="toggle-text">
+      Have an account? <a href="/pages/login.html" id="toggle-link">Log in</a>
+    </p>
+  </div>
+  <script src="/js/signup.js"></script>
+</body>
+</html>
