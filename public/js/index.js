@@ -1,7 +1,6 @@
 document.getElementById('search-form').addEventListener('submit', async (event) => {
     event.preventDefault();
-    document.getElementById('results').innerHTML = '<li>Loading…</li>';
-
+    document.getElementById('results').innerHTML = 'Loading…';
     const query = document.getElementById('search-input').value.trim();
     const type  = document.getElementById('search-type').value;              
 
@@ -9,13 +8,14 @@ document.getElementById('search-form').addEventListener('submit', async (event) 
       const res = await fetch(`/search?q=${encodeURIComponent(query)}&type=${type}`);
       const items = await res.json();
 
-      let list = '<li>No results found.</li>';
+      let list = 'No results found.';
 
+      // FIX THIS: placeholder
       if (Array.isArray(items)) {
         document.getElementById('search').style = 'display: none';
         document.getElementById('landing').style = 'display: none';
         list = items.map(item => {
-          // FIX: WE WANT ALBUMS ARTISTS GENRES
+          // WE WANT ALBUMS ARTISTS GENRES
           if (type === 'album') {
             const artists = item.artists.map(a => a.name).join(', ');
             return `<li>
@@ -37,22 +37,22 @@ document.getElementById('search-form').addEventListener('submit', async (event) 
       } 
       document.getElementById('results').innerHTML = list;
     } catch (err) {
-      document.getElementById('results').innerHTML = `<li style="color: red;">Error: ${err.message}</li>`;
+      alert(`Error: ${err.message}`);
     }
   });
 
 document.getElementById('random').addEventListener('click', async (event) => {
   event.preventDefault();
-  document.getElementById('results').innerHTML = '<li>Loading…</li>';
+  document.getElementById('results').innerHTML = 'Loading…';
 
   try {
     const res = await fetch('/search/random');
     const items = await res.json();
 
     // FIX: do stuff
-    document.getElementById('results').innerHTML = '<li>not implemented yet</li>';
+    document.getElementById('results').innerHTML = 'not implemented yet';
   } catch (err) {
-    document.getElementById('results').innerHTML = `<li style="color: red;">Error: ${err.message}</li>`;
+    alert(`Error: ${err.message}`);
   }
 });
 
