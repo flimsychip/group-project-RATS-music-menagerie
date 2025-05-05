@@ -17,6 +17,9 @@ const pool = mysql.createPool({
 router.post('/register', (req, res) => {
     const { username, password } = req.body;
     bcrypt.hash(password, 10, (err, hash) => {
+        pool.query('SELECT * FROM users WHERE username = \'', [username], '\';', (results) => {
+            if (results.length != 0) return res.status(401).json({ success: false, message: 'User is already registered!' });
+        });
         if (err) return res.status(500).json({ success: false, message: 'Error hashing password' });
         pool.query('INSERT INTO users (username, password) VALUES (?, ?)', [username, hash], (error) => {
             if (error) return res.status(500).json({ success: false, message: 'Error registering user' });
@@ -27,7 +30,7 @@ router.post('/register', (req, res) => {
 
 router.post('/login', (req, res) => {
     const { username, password } = req.body;
-    pool.query('SELECT * FROM users WHERE username = ?', [username], (error, results) => {
+    pool.query('SELECT * FROM users WHERE username = \'', [username], '\';', (error, results) => {
         if (error) return res.status(500).json({ success: false, message: 'Error retrieving user' });
         if (results.length === 0) return res.status(401).json({ success: false, message: 'Authentication failed' });
         const user = results[0];
