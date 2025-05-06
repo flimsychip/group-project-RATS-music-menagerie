@@ -14,7 +14,7 @@ document.getElementById('login-submit-button').addEventListener('click', async (
         const data = await res.json();
 
         if(res.ok) {
-            // FIX: use jwt here to store login across reloads
+            // ADD: in other files, require token for access to settings, top right view etc
             localStorage.setItem('token', data.token);
             document.getElementById('login-submit-button').innerHTML = 'Logged in!';
             setTimeout(() => {
