@@ -17,10 +17,14 @@ document.getElementById('login-submit-button').addEventListener('click', async (
             // use jwt here to store login across reloads
             document.getElementById('login-submit-button').innerHTML = 'Logged in!';
             setTimeout(() => {
-                window.location.href = '/pages/user_profile';
+                window.location.href = `/pages/user_profile/${username}`;
             }, 1000);
         } else {
             document.getElementById('login-submit-button').innerHTML = data.message;
+            setTimeout(() => {
+                document.getElementById('login-submit-button').innerHTML = 'Log in';
+                document.getElementById('login-submit-button').disabled = false;
+            }, 3000);
         }
     } catch(err) {
         document.getElementById('login-submit-button').innerHTML = 'Log in';

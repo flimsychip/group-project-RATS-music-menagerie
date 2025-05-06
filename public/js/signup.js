@@ -20,6 +20,10 @@ document.getElementById('signup-submit-button').addEventListener('click', async 
             }, 1000);
         } else {
             document.getElementById('signup-submit-button').innerHTML = data.message;
+            setTimeout(() => {
+                document.getElementById('signup-submit-button').innerHTML = 'Sign up';
+                document.getElementById('signup-submit-button').disabled = false;
+            }, 3000);
         }
     } catch(err) {
         document.getElementById('signup-submit-button').innerHTML = 'Sign up';
