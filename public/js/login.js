@@ -14,7 +14,7 @@ document.getElementById('login-submit-button').addEventListener('click', async (
         const data = await res.json();
 
         if(res.ok) {
-            // use jwt here to store login across reloads
+            // FIX: use jwt here to store login across reloads
             document.getElementById('login-submit-button').innerHTML = 'Logged in!';
             setTimeout(() => {
                 window.location.href = `/pages/user_profile/${username}`;

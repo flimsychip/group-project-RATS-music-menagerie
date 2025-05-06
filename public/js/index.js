@@ -1,3 +1,5 @@
+// FIX: placeholder and inconsistent code styling with rest of files
+
 document.getElementById('search-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     document.getElementById('results').innerHTML = 'Loading…';
@@ -10,7 +12,6 @@ document.getElementById('search-form').addEventListener('submit', async (event) 
 
       let list = 'No results found.';
 
-      // FIX THIS: placeholder
       if (Array.isArray(items)) {
         document.getElementById('search').style = 'display: none';
         document.getElementById('landing').style = 'display: none';

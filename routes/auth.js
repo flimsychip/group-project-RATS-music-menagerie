@@ -1,3 +1,5 @@
+// USED BY LOGIN.JS, SIGNUP.JS
+
 // set up
 const express = require('express');
 const mysql = require('mysql2');
@@ -21,10 +23,12 @@ router.post('/register', (req, res) => {
     const { username, password } = req.body;
     bcrypt.hash(password, 10, (hashErr, hash) => {
         if (hashErr) return res.status(500).json({ success: false, message: 'Error hashing password' });
+
         pool.query('SELECT * FROM users WHERE username = ?', [username], (selectErr, results) => {
-            if (selectErr) return res.status(402).json({ success: false, message: 'Error with database query' })
+            if (selectErr) return res.status(402).json({ success: false, message: 'Error with database query' });
             if (results.length > 0) return res.status(401).json({ success: false, message: 'User is already registered!' });
-            pool.query('INSERT INTO users (username, password, bio, pfp) VALUES (?, ?, ?, ?)', [username, hash, "i don't have a bio yet...", "/imgs/RAT-LOGO.png"], (insertErr) => {
+
+            pool.query('INSERT INTO users (username, password, bio, pfp) VALUES (?, ?, ?, ?)', [username, hash, "i don't have a bio yet...", "/imgs/default_rat.png"], (insertErr) => {
                 if (insertErr) return res.status(500).json({ success: false, message: 'Error registering user' });
                 res.json({ success: true, message: 'User registered successfully' });
             });
@@ -38,6 +42,7 @@ router.post('/login', (req, res) => {
         if (error) return res.status(500).json({ success: false, message: 'Error retrieving user' });
         if (results.length === 0) return res.status(401).json({ success: false, message: 'Authentication failed' });
         const user = results[0];
+        
         bcrypt.compare(password, user.password, (err, isMatch) => {
             if (err) return res.status(500).json({ success: false, message: 'Error checking password' });
             if (!isMatch) return res.status(401).json({ success: false, message: 'Wrong password!' });
