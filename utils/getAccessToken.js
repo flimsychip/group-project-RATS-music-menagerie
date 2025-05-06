@@ -1,28 +1,52 @@
-// set up
-const express = require('express');
+// Gets access token from Spotify and caches (tracks expiration)
+
 const fetch = require('node-fetch');
-const router = express.Router();
-
 require('dotenv').config();
-var client_id = process.env.SPOTIFY_CLIENT_ID;
-var client_secret = process.env.SPOTIFY_CLIENT_SECRET;
 
-//  ***WORK IN PROGRESS***
-// sends authorization request to Spotify to verify client credentials 
-var authOptions = {
-  url: 'https://accounts.spotify.com/api/token',
-  headers: {
-    'Authorization': 'Basic ' + (new Buffer.from(client_id + ':' + client_secret).toString('base64'))
-  },
-  form: {
-    grant_type: 'client_credentials'
-  },
-  json: true
-};
+let cachedToken = null;
+let tokenExpiresAt = 0; // timestamp in ms
 
-// SUCCESSFUL RESPONSE RESULTS IN ACCESS TOKEN
-request.post(authOptions, function(error, response, body) {
-  if (!error && response.statusCode === 200) {
-    var token = body.access_token;
+async function getAccessToken() {
+  const now = Date.now();
+
+  // check if token is still valid
+  if (cachedToken && now < tokenExpiresAt) {
+    return cachedToken;
   }
-});
+
+  // fetch new token
+  const clientID = process.env.SPOTIFY_CLIENT_ID;
+  const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
+
+  const response = await fetch('https://accounts.spotify.com/api/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'client_credentials',
+      client_id: clientID,
+      client_secret: clientSecret
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    console.error('Failed to fetch access token:', data);
+    throw new Error('Could not get access token');
+  }
+
+  cachedToken = data.access_token;
+  tokenExpiresAt = now + data.expires_in * 1000; // expires_in is in seconds
+
+  return cachedToken;
+}
+
+module.exports = { getAccessToken };
+
+// EXAMPLE OF JSON RESPONSE:
+// {
+//   "access_token": "BQDBKJ5eo5jxbtpWjVOj7ryS84khybFpP_lTqzV7uV-T_m0cTfwvdn5BnBSKPxKgEb11",
+//   "token_type": "Bearer",
+//   "expires_in": 3600
+// }
+
