@@ -15,6 +15,7 @@ document.getElementById('login-submit-button').addEventListener('click', async (
 
         if(res.ok) {
             // FIX: use jwt here to store login across reloads
+            localStorage.setItem('token', data.token);
             document.getElementById('login-submit-button').innerHTML = 'Logged in!';
             setTimeout(() => {
                 window.location.href = `/pages/user_profile/${username}`;
@@ -32,3 +33,8 @@ document.getElementById('login-submit-button').addEventListener('click', async (
         alert(`Error: ${err.message}`);
     }
 });
+
+function logout() {
+    localStorage.removeItem('token');
+    window.location.href = '/pages/login.html';
+}

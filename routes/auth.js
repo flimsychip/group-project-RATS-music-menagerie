@@ -40,7 +40,7 @@ router.post('/login', (req, res) => {
     const { username, password } = req.body;
     pool.query('SELECT * FROM users WHERE username = ?', [username], (error, results) => {
         if (error) return res.status(500).json({ success: false, message: 'Error retrieving user' });
-        if (results.length === 0) return res.status(401).json({ success: false, message: 'Authentication failed' });
+        if (results.length === 0) return res.status(401).json({ success: false, message: 'No user with this username exists' });
         const user = results[0];
         
         bcrypt.compare(password, user.password, (err, isMatch) => {

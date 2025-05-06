@@ -14,9 +14,9 @@ document.getElementById('signup-submit-button').addEventListener('click', async 
         const data = await res.json();
 
         if(res.ok) {
-            document.getElementById('signup-submit-button').innerHTML = 'Signed up!';
+            document.getElementById('signup-submit-button').innerHTML = 'Signed up! Please log in.';
             setTimeout(() => {
-                window.location.href = '/pages/user_profile';
+                window.location.href = '/pages/login.html';
             }, 1000);
         } else {
             document.getElementById('signup-submit-button').innerHTML = data.message;
