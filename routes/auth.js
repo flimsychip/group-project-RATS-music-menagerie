@@ -26,7 +26,7 @@ router.post('/register', (req, res) => {
 
         pool.query('SELECT * FROM users WHERE username = ?', [username], (selectErr, results) => {
             if (selectErr) return res.status(402).json({ success: false, message: 'Error with database query' });
-            if (results.length > 0) return res.status(401).json({ success: false, message: 'User is already registered!' });
+            if (results.length > 0) return res.status(401).json({ success: false, message: 'Incorrect username or password' }); // don't show if user exists (for security purposes)
 
             pool.query('INSERT INTO users (username, password, bio, pfp) VALUES (?, ?, ?, ?)', [username, hash, "i don't have a bio yet...", "/imgs/default_rat.png"], (insertErr) => {
                 if (insertErr) return res.status(500).json({ success: false, message: 'Error registering user' });
@@ -40,12 +40,12 @@ router.post('/login', (req, res) => {
     const { username, password } = req.body;
     pool.query('SELECT * FROM users WHERE username = ?', [username], (error, results) => {
         if (error) return res.status(500).json({ success: false, message: 'Error retrieving user' });
-        if (results.length === 0) return res.status(401).json({ success: false, message: 'No user with this username exists' });
+        if (results.length === 0) return res.status(401).json({ success: false, message: 'Incorrect username or password' });
         const user = results[0];
         
         bcrypt.compare(password, user.password, (err, isMatch) => {
             if (err) return res.status(500).json({ success: false, message: 'Error checking password' });
-            if (!isMatch) return res.status(401).json({ success: false, message: 'Wrong password!' });
+            if (!isMatch) return res.status(401).json({ success: false, message: 'Incorrect username or password' });
             const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '1h' });
             res.json({ success: true, message: 'Logged in successfully', token: token });
         });
