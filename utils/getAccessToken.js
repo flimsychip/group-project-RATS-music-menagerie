@@ -1,5 +1,4 @@
 // Gets access token from Spotify and caches (tracks expiration)
-
 const fetch = require('node-fetch');
 require('dotenv').config();
 
@@ -43,7 +42,7 @@ async function getAccessToken() {
 
 module.exports = { getAccessToken };
 
-// EXAMPLE OF JSON RESPONSE:
+// EXAMPLE OF JSON RESPONSE (from Spotify Dev Tools):
 // {
 //   "access_token": "BQDBKJ5eo5jxbtpWjVOj7ryS84khybFpP_lTqzV7uV-T_m0cTfwvdn5BnBSKPxKgEb11",
 //   "token_type": "Bearer",
