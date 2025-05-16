@@ -6,6 +6,9 @@ const mysql = require('mysql2');
 const bodyParser = require('body-parser');
 const router = express.Router();
 
+// other files
+const authJwt = require('../utils/jwt_auth.js'); // use for pages only signed in user can access
+
 require('dotenv').config();
 const pool = mysql.createPool({
     connectionLimit: 10,

@@ -18,6 +18,9 @@ document.getElementById('login-submit-button').addEventListener('click', async (
             localStorage.setItem('token', data.token);
             document.getElementById('login-submit-button').innerHTML = 'Logged in!';
             setTimeout(() => {
+                logout();
+            }, 3600000);
+            setTimeout(() => {
                 window.location.href = `/pages/user_profile/${username}`;
             }, 1000);
         } else {
@@ -33,8 +36,3 @@ document.getElementById('login-submit-button').addEventListener('click', async (
         alert(`Error: ${err.message}`);
     }
 });
-
-function logout() {
-    localStorage.removeItem('token');
-    window.location.href = '/pages/login.html';
-}

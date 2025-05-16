@@ -1,5 +1,9 @@
 // FIX: placeholder and inconsistent code styling with rest of files
 
+// window.addEventListener('DOMContentLoaded', async() => {
+//   updateUIforLogin();
+// });
+
 document.getElementById('search-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     document.getElementById('results').innerHTML = 'Loading…';
