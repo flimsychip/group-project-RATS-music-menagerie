@@ -1,9 +1,4 @@
-// FIX: placeholder and inconsistent code styling with rest of files
-
-// window.addEventListener('DOMContentLoaded', async() => {
-//   updateUIforLogin();
-// });
-
+// FIX THIS
 document.getElementById('search-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     document.getElementById('results').innerHTML = 'Loading…';
@@ -16,12 +11,12 @@ document.getElementById('search-form').addEventListener('submit', async (event) 
 
       let list = 'No results found.';
 
-      if (Array.isArray(items)) {
+      if(Array.isArray(items)) {
         document.getElementById('search').style = 'display: none';
         document.getElementById('landing').style = 'display: none';
         list = items.map(item => {
           // WE WANT ALBUMS ARTISTS GENRES
-          if (type === 'album') {
+          if(type === 'album') {
             const artists = item.artists.map(a => a.name).join(', ');
             return `<li>
                       <a href="${item.external_urls.spotify}" target="_blank">
@@ -41,22 +36,7 @@ document.getElementById('search-form').addEventListener('submit', async (event) 
         }).join('');
       } 
       document.getElementById('results').innerHTML = list;
-    } catch (err) {
+    } catch(err) {
       alert(`Error: ${err.message}`);
     }
   });
-
-document.getElementById('random').addEventListener('click', async (event) => {
-  event.preventDefault();
-  document.getElementById('results').innerHTML = 'Loading…';
-
-  try {
-    const res = await fetch('/search/random');
-    const items = await res.json();
-
-    // FIX: do stuff
-    document.getElementById('results').innerHTML = 'not implemented yet';
-  } catch (err) {
-    alert(`Error: ${err.message}`);
-  }
-});

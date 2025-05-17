@@ -16,6 +16,7 @@ document.getElementById('login-submit-button').addEventListener('click', async (
         if(res.ok) {
             // ADD: in other files, require token for access to settings, top right view etc
             localStorage.setItem('token', data.token);
+            localStorage.setItem('username', username);
             document.getElementById('login-submit-button').innerHTML = 'Logged in!';
             setTimeout(() => {
                 logout();
