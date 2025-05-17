@@ -3,12 +3,12 @@ const express = require('express');
 const path = require('path');
 const app = express();
 const bodyParser = require('body-parser');
-const port = 8253; // using one person's cuz idk how to deal w endpoint routing otherwise
+const port = 8253; // using one person's cuz idk how otherwise
 
 // other files
 const authRoutes = require('./routes/auth');
 const searchRoutes = require('./routes/search');
-const userinfoRoutes = require('./routes/userinfo');
+const userinfoRoutes = require('./routes/user_routes');
 
 // middleware
 app.use(express.static(path.join(__dirname, 'public'))); // !!! make all links relative to public
@@ -17,13 +17,21 @@ app.use('/auth', authRoutes);
 app.use('/search', searchRoutes);
 app.use('/user', userinfoRoutes);
 
-// so our files are nice and pretty :)
+// so index doesn't stick out :)
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'pages', 'index.html'));
 });
 
 app.get('/pages/user_profile/:username', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'pages', 'user_profile.html'));
+});
+
+app.get('/pages/user_profile/:username/lists', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'pages', 'lists.html'));
+});
+
+app.get('/pages/user_profile/:username/settings', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'pages', 'settings.html'));
 });
 
 app.listen(port, '0.0.0.0', () => {

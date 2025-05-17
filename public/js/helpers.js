@@ -31,8 +31,8 @@ function updateUIforLogin(username = null, pfpUrl = null) {
         menu.innerHTML = `
             <strong>${username || 'defaultUser'}</strong><br>
             <a href="/pages/user_profile/${username || 'defaultUser'}">Profile</a><br>
-            <a href="#">Lists</a><br>
-            <a href="#">Settings</a><br>
+            <a href="/pages/user_profile/${username || 'defaultUser'}/lists">Lists</a><br>
+            <a href="/pages/user_profile/${username || 'defaultUser'}/settings">Settings</a><br>
             <a href="#" id="logout-button">Log out</a>
         `;
         menu.style.display = 'none';
@@ -93,7 +93,7 @@ function generalSetup() {
       const res = await fetch('/search/random');
       const items = await res.json();
 
-      // FIX: do stuff
+      // FIXME: do stuff
       document.getElementById('results').innerHTML = 'not implemented yet';
     } catch(err) {
       alert(`Error: ${err.message}`);

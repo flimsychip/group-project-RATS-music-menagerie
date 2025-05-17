@@ -1,4 +1,4 @@
-// FIX THIS
+// FIXME: THE WHOLE THING OUR GRAPH THE WHOLE SHEBANGS
 document.getElementById('search-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     document.getElementById('results').innerHTML = 'Loading…';

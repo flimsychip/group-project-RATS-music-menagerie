@@ -24,11 +24,11 @@ router.post('/register', (req, res) => {
     bcrypt.hash(password, 10, (hashErr, hash) => {
         if (hashErr) return res.status(500).json({ success: false, message: 'Error hashing password' });
 
-        pool.query('SELECT * FROM users WHERE username = ?', [username], (selectErr, results) => {
+        pool.query('select * from users where username = ?', [username], (selectErr, results) => {
             if (selectErr) return res.status(402).json({ success: false, message: 'Error with database query' });
             if (results.length > 0) return res.status(401).json({ success: false, message: 'Incorrect username or password' }); // don't show if user exists (for security purposes)
 
-            pool.query('INSERT INTO users (username, password, bio, pfp) VALUES (?, ?, ?, ?)', [username, hash, "i don't have a bio yet...", "/imgs/default_rat.png"], (insertErr) => {
+            pool.query('insert into users (username, password, bio, pfp) value (?, ?, ?, ?)', [username, hash, "i don't have a bio yet...", "/imgs/default_rat.png"], (insertErr) => {
                 if (insertErr) return res.status(500).json({ success: false, message: 'Error registering user' });
                 res.json({ success: true, message: 'User registered successfully' });
             });
@@ -38,7 +38,7 @@ router.post('/register', (req, res) => {
 
 router.post('/login', (req, res) => {
     const { username, password } = req.body;
-    pool.query('SELECT * FROM users WHERE username = ?', [username], (error, results) => {
+    pool.query('select * from users where username = ?', [username], (error, results) => {
         if (error) return res.status(500).json({ success: false, message: 'Error retrieving user' });
         if (results.length === 0) return res.status(401).json({ success: false, message: 'Incorrect username or password' });
         const user = results[0];
