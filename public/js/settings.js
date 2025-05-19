@@ -12,8 +12,15 @@ window.addEventListener('DOMContentLoaded', async () => {
     try {
         const resSets = await fetch(`/user/${encodeURIComponent(username)}/settings`, { headers: { 'Authorization': `Bearer ${token}` }});
         const parsedSets = await resSets.json();
+        // Apply saved color palette, if available
+        if (parsedSets.palette) {
+            for (const [varName, value] of Object.entries(parsedSets.palette)) {
+                document.documentElement.style.setProperty(varName, value);
+            }
+        }
         const resUserInfo = await fetch(`/user/${encodeURIComponent(username)}`);
         const parsedUserInfo = await resUserInfo.json();
+
 
         const themeOpt = document.getElementById('settings-theme');
         themeOpt.style.cursor = 'pointer';
@@ -82,6 +89,74 @@ window.addEventListener('DOMContentLoaded', async () => {
                 updateUIforLogin();
             });
         });
+
+        paletteOpt.addEventListener('click', async(e) => {
+        e.preventDefault();
+
+        const palettes = {
+            'High Contrast': {
+                '--bgColor': '#000000',
+                '--textColor': '#FFFFFF',
+                '--accentColor': '#FFD700',
+                '--cardBg': '#1a1a1a'
+            },
+            'Soft': {
+                '--bgColor': '#fdf6e3',
+                '--textColor': '#657b83',
+                '--accentColor': '#b58900',
+                '--cardBg': '#fefbec'
+            },
+            'Dark Mode': {
+                '--bgColor': '#1e1e1e',
+                '--textColor': '#c0c0c0',
+                '--accentColor': '#007acc',
+                '--cardBg': '#2c2c2c'
+            }
+        };
+
+        let html = '';
+        for (const [name, vars] of Object.entries(palettes)) {
+            html += `<div class="palette-option" data-name="${name}" style="cursor:pointer; border:1px solid #ccc; margin-bottom:1rem; padding:1rem;">
+                <strong>${name}</strong><br>`;
+            for (const color of Object.values(vars)) {
+                html += `<span style="display:inline-block; background:${color}; width:30px; height:30px; margin-right:5px;"></span>`;
+            }
+            html += '</div>';
+        }
+
+        document.getElementById('settings-main').innerHTML = `Choose a UI color palette:`;
+        document.getElementById('settings-form').innerHTML = html;
+
+        document.querySelectorAll('.palette-option').forEach(opt => {
+            opt.addEventListener('click', async () => {
+                const name = opt.dataset.name;
+                const selectedVars = palettes[name];
+
+                // Apply palette
+                for (const [varName, value] of Object.entries(selectedVars)) {
+                    document.documentElement.style.setProperty(varName, value);
+                }
+
+                // Save to server (send the variables object)
+                const res = await fetch(`/user/${encodeURIComponent(username)}/settings/palette`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(selectedVars)
+                });
+
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.message || res.status);
+                }
+
+                alert(`${name} palette applied!`);
+            });
+        });
+    });
+
     } catch(err) {
         console.error('Error: ', err);
     }
