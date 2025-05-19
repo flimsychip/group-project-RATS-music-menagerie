@@ -71,7 +71,6 @@ async function updateUIforSettings() {
     const res = await fetch(`/user/${encodeURIComponent(username)}/settings`, { headers: { 'Authorization': `Bearer ${token}` }});
     const parsed = await res.json();
     document.querySelector('.navbar').style.backgroundColor = '#' + parsed.theme;
-    console.log('changing theme to ' + parsed.theme);
   } catch(err) {
     console.error('Error: ', err);
   }

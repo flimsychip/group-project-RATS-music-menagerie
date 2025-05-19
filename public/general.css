@@ -288,14 +288,16 @@ li {
 .bubble {
   position: absolute;
   width: 120px;
-  height: 50px;
+  height: 120px;
   background: #e8e8e8;
   border: 1px solid #999;
   border-radius: 8px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   transition: transform 0.2s;
+  font-size: small;
 }
 
 /* Wiggle animation */
@@ -336,6 +338,11 @@ li {
   0%   { transform: translate(-50%, -50%) scale(1); }
   50%  { transform: translate(-50%, -50%) scale(1.2); }
   100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+#bubble-img {
+  width: 60%;
+  height: 60%;
 }
 
 .center:hover {

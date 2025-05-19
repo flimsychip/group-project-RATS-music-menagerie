@@ -1,4 +1,4 @@
-// USED BY INDEX.JS
+// USED BY SEARCH_RESULT.JS
 
 // set up
 const express = require('express');
