@@ -40,6 +40,10 @@ function updateUIforLogin(username = null, pfpUrl = null) {
             e.preventDefault();
             logout();
         });
+
+        // fix with pull from settings
+        const navbar = document.querySelector('.navbar');
+        navbar.style.backgroundColor = '#000000';
     } else {
         loginButton.style.display = 'block';
         profileButton.style.display = 'none';

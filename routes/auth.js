@@ -26,10 +26,13 @@ router.post('/register', (req, res) => {
 
         pool.query('select * from users where username = ?', [username], (selectErr, results) => {
             if (selectErr) return res.status(402).json({ success: false, message: 'Error with database query' });
-            if (results.length > 0) return res.status(401).json({ success: false, message: 'Incorrect username or password' }); // don't show if user exists (for security purposes)
+            if (results.length > 0) return res.status(401).json({ success: false, message: 'This username is not available' }); // don't show if user exists (for security purposes) // saying incorrect user in registration would give it away anyway
 
-            pool.query('insert into users (username, password, bio, pfp) value (?, ?, ?, ?)', [username, hash, "i don't have a bio yet...", "/imgs/default_rat.png"], (insertErr) => {
+            pool.query('insert into users (username, password, bio) values (?, ?, ?)', [username, hash, "i don't have a bio yet..."], (insertErr, insertRes) => {
                 if (insertErr) return res.status(500).json({ success: false, message: 'Error registering user' });
+                pool.query('insert into settings (user_id) values (?)', [insertRes.insertId], (settingsErr) => {
+                    if(settingsErr) { return res.status(500).json({ success: false, message: 'User registered, error initializing settings' }); }
+                })
                 res.json({ success: true, message: 'User registered successfully' });
             });
         });
