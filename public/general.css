@@ -1,3 +1,6 @@
+/*did a lot of copy pasting from old prjects and looking stuff up cuz css issa wonky boi */
+/*also no braincell am sowwy */
+
 :root {
   --bgColor: #a1c9f8;
 }
@@ -89,13 +92,15 @@ a:link, a:visited, a:hover, a:active {
   height: 7%;
 }
 
-/*did a lot of copy pasting from old prjects and looking stuff up cuz css issa wonky boi */
-/*also no braincell am sowwy */
-
 body {
   font-family: "Crimson Text", sans-serif;
   margin: 0;
   padding: 0;
+  height: 100vh;
+  background-image: url("../img/bg1.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
 }
 
 .navbar {
@@ -190,7 +195,7 @@ body {
 
 .card, .faq-box {
   background-color: #f1f1f1;
-  border: 1px solid #a1c9f8;
+  border: 1px solid #ccc;
   padding: 20px;
   width: 30%;
   text-align: center;
@@ -210,7 +215,7 @@ body {
 .faq-box {
   width: 100%;  
   background-color: #f1f1f1;
-  border: 1px solid #a1c9f8;
+  border: 1px solid #ccc;
   padding: 20px;
   text-align: left;
 }
@@ -219,7 +224,7 @@ body {
   padding: 20px 10%;
 }
 
-.li {
+li {
   margin: 5%;
 }
 
@@ -273,100 +278,313 @@ body {
   text-decoration: underline;
 }
 
-a {
-  text-decoration: none;
-  color: black
-}
-
-.sarala-regular {
-  font-family: "Sarala", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.sarala-bold {
-  font-family: "Sarala", sans-serif;
-  font-weight: 700;
-  font-style: normal;
-}
-
-.sriracha-regular {
-  font-family: "Sriracha", cursive;
-  font-weight: 400;
-  font-style: normal;
-}
-
-/* Modal Overlay */
-.signUpModal {
-  display: none; /* Hidden by default */
-  position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgba(0, 0, 0, 0.5); /* Dimmed background */
-}
-
-/* Modal Content */
-.signUp-content {
-  background-color: white;
-  margin: 10% auto;
-  padding: 30px;
-  border-radius: 8px;
-  width: 90%;
-  max-width: 400px;
+.map-container {
   position: relative;
-  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  height: 80vh;
 }
 
-/* Close Button */
-#close-modal {
+/* Bubble styles */
+.bubble {
   position: absolute;
-  top: 12px;
-  right: 16px;
-  font-size: 24px;
-  font-weight: bold;
-  color: #999;
+  width: 120px;
+  height: 50px;
+  background: #e8e8e8;
+  border: 1px solid #999;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
 }
 
-#close-modal:hover {
-  color: #333;
+/* Wiggle animation */
+@keyframes wiggle {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(-2px, 2px) rotate(-2deg); }
+  50%  { transform: translate(2px, -2px) rotate(2deg); }
+  75%  { transform: translate(-1px, 1px) rotate(-1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.bubble:hover {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+/* Center bubble */
+.center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ddd;
+  font-weight: bold;
+}
+
+/* Outer bubbles */
+.b1 { top: 20%; left: 20%; }
+.b2 { top: 30%; left: 70%; }
+.b3 { top: 75%; left: 15%; }
+.b4 { top: 65%; left: 75%; }
+.b5 { top: 40%; left: 85%; }
+
+.bubble:hover {
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+
+
+@keyframes pop {
+  0%   { transform: translate(-50%, -50%) scale(1); }
+  50%  { transform: translate(-50%, -50%) scale(1.2); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.center:hover {
+  animation: pop 0.4s ease-in-out;
+}
+
+/* 
+*/
+
+/* Profile part SLOPPY STUFF I COPY PASTE NU BRAIN RN -TRISH*/
+
+.profile-wrapper {
+  position: relative;
+}
+
+.profile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #ccc;
   cursor: pointer;
 }
 
-/* Inside Modal Form */
-.signUp-content .auth-container {
-  padding: 0;
-  box-shadow: none;
+.profile-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 45px;
+  background-color: #eee;
+  border: 1px solid #000;
+  padding: 10px;
+  z-index: 10;
+  text-align: right;
+  white-space: nowrap;
 }
 
-.signUp-content label {
+.profile-wrapper:hover .profile-menu,
+.profile-wrapper:focus-within .profile-menu {
   display: block;
+}
+
+.profile-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px 10%;
+}
+
+.profile-pic {
+  width: 150px;
+  height: 150px;
+  background-color: #ddd;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.bio-box {
+  background-color: #eee;
+  border: 1px solid #ccc;
+  padding: 20px;
   margin-top: 10px;
 }
 
-.signUp-content input {
-  width: 100%;
-  padding: 10px;
-  margin-top: 5px;
-  margin-bottom: 15px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
+.public-lists-title {
+  margin: 20px 10%;
 }
 
-.signUp-content button {
-  width: 100%;
-  padding: 12px;
-  background-color: #0077cc;
-  color: white;
+.lists-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 10% 40px;
+}
+
+.list-card {
+  flex: 1;
+  background-color: #eee;
+  border: 1px solid #ccc;
+  padding: 20px;
+}
+
+.list-name {
   font-weight: bold;
-  border: none;
-  border-radius: 5px;
+  border-bottom: 1px solid #000;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.list-description {
+  text-align: center;
+}
+
+/* lists */
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10%;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.sort-dropdown {
+  position: relative;
+}
+
+.sort-button {
+  background-color: #eee;
+  border: 1px solid #ccc;
+  padding: 5px 10px;
   cursor: pointer;
 }
 
-.signUp-content button:hover {
-  background-color: #005fa3;
+.sort-options {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  border: 1px solid #ccc;
+  padding: 10px;
+  width: 150px;
+  z-index: 5;
+}
+
+.sort-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  padding: 0 10%;
+  margin: 20px 0;
+}
+
+.sort-dropdown:hover .sort-options {
+  display: block;
+}
+
+.public-toggle {
+  font-weight: bold;
+  background: #eee;
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+}
+
+.lists-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 0 10% 40px;
+  justify-content: flex-start;
+}
+
+.list-card {
+  background-color: #eee;
+  border: 1px solid #ccc;
+  width: 250px;
+  padding: 0;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  font-weight: bold;
+  border-bottom: 1px solid #000;
+}
+
+.list-description {
+  padding: 15px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.star {
+  font-size: 18px;
+}
+
+.dots {
+  cursor: pointer;
+}
+
+.star-toggle {
+  display: none;
+}
+
+.star {
+  font-size: 20px;
+  cursor: pointer;
+  user-select: none;
+  color: #999;
+}
+
+.star-toggle:checked + .star {
+  color: black;
+}
+
+/* 📋 Unordered list under description */
+
+/* SETTINGS */
+
+.settings-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.settings-sidebar {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.settings-sidebar section {
+  background-color: #ffffffcc; /* slightly transparent white */
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.settings-sidebar h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.settings-sidebar ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.settings-main {
+  flex: 1;
+  min-height: 250px;
+  background-color: #ffffffcc;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
