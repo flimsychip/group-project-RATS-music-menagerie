@@ -42,6 +42,7 @@ function updateUIforLogin(username = null, userID = null, pfpUrl = null) {
             logout();
         });
     } else {
+        logout();
         loginButton.style.display = 'block';
         profileButton.style.display = 'none';
     }
