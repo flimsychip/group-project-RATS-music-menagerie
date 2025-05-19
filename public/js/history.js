@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         albums.forEach((album, i) => {
             if(albumsParsed[i]) {
                 album.style.cursor = 'pointer';
-                album.innerHTML = albumsParsed[i].query;
+                album.innerHTML = `<u>${albumsParsed[i].query}</u>`;
                 album.onclick = () => { window.location.href = (`/pages/search_result.html?q=${encodeURIComponent(albumsParsed[i].query)}&type=album`) };
             } else {
                 album.innerHTML = 'get to searching!!';
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         tracks.forEach((track, i) => {
             if(tracksParsed[i]) {
                 track.style.cursor = 'pointer';
-                track.innerHTML = tracksParsed[i].query;
+                track.innerHTML = `<u>${tracksParsed[i].query}</u>`;
                 track.onclick = () => { window.location.href = (`/pages/search_result.html?q=${encodeURIComponent(tracksParsed[i].query)}&type=track`) };
             } else {
                 track.innerHTML = 'get to searching!!';
