@@ -12,12 +12,6 @@ window.addEventListener('DOMContentLoaded', async () => {
     try {
         const resSets = await fetch(`/user/${encodeURIComponent(username)}/settings`, { headers: { 'Authorization': `Bearer ${token}` }});
         const parsedSets = await resSets.json();
-        // Apply saved color palette, if available
-        if (parsedSets.palette) {
-            for (const [varName, value] of Object.entries(parsedSets.palette)) {
-                document.documentElement.style.setProperty(varName, value);
-            }
-        }
         const resUserInfo = await fetch(`/user/${encodeURIComponent(username)}`);
         const parsedUserInfo = await resUserInfo.json();
 
