@@ -21,7 +21,8 @@ async function renderBubbles(query, type) {
   center.innerHTML = `${type} results for<br>${query}`;
 
   try {
-    const res = await fetch(`/search?q=${encodeURIComponent(query)}&type=${encodeURIComponent(type)}`);
+    const username = localStorage.getItem('username'); // ideally we would do this on the backend but time crunch i can't think
+    const res = await fetch(`/search?q=${encodeURIComponent(query)}&type=${encodeURIComponent(type)}&username=${encodeURIComponent(username)}`);
     const items = await res.json();
 
     bubbles.forEach((bubble, i) => {
