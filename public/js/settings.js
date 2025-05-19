@@ -28,6 +28,8 @@ window.addEventListener('DOMContentLoaded', async () => {
         bioOpt.style.cursor = 'pointer';
         const pfpOpt = document.getElementById('settings-pfp');
         pfpOpt.style.cursor = 'pointer';
+        const paletteOpt = document.getElementById('settings-palette');
+        paletteOpt.style.cursor = 'pointer';
 
         themeOpt.addEventListener('click', async(e) => {
             e.preventDefault();

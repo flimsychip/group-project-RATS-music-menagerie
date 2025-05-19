@@ -3,7 +3,7 @@ const express = require('express');
 const path = require('path');
 const app = express();
 const bodyParser = require('body-parser');
-const port = 8272; // using one person's cuz idk how otherwise 
+const port = 8251; // using one person's cuz idk how otherwise 
 // 8253 - Allie
 // 8251 - Rosa
 // 8272 - Trish
