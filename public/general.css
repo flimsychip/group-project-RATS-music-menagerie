@@ -25,6 +25,7 @@ header, nav, .column {
 .RATSMM {
   font-size: 55px;
 }
+
 .column {
   float: left;
   width: 33.33%;
@@ -333,18 +334,16 @@ li {
 }
 
 /* Outer bubbles */
-.b1 { top: 15%; left: 15%; }  /* Al Green - Greatest Hits */
-.b2 { top: 15%; left: 65%; }  /* Green River */
-.b3 { top: 70%; left: 10%; }  /* Let's Stay Together */
-.b4 { top: 70%; left: 55%; }  /* Greatest Hits: The Best of Al Green */
-.b5 { top: 35%; left: 85%; }  /* Bombeiros - Green Gnome */
-.b6 { top: 75%; left: 35%; }  /* empty tile or future use */
-.b7 { top: 0%; left: 80%; }  
-.b8 { top: 50%; left: 25%; }  
-.b9 { top: 75%; left: 80%; }  
-.b10 { top: 10%; left: 35%; } 
-
-
+.b1 { top: 15%; left: 15%; }  
+.b2 { top: 15%; left: 65%; } 
+.b3 { top: 70%; left: 10%; }  
+.b4 { top: 70%; left: 55%; }  
+.b5 { top: 35%; left: 85%; }  
+.b6 { top: 75%; left: 35%; } 
+.b7 { top: 0%; left: 80%; }
+.b8 { top: 50%; left: 25%; }
+.b9 { top: 75%; left: 80%; }
+.b10 { top: 10%; left: 35%; }
 
 .bubble:hover {
   animation: wiggle 0.5s ease-in-out infinite;
