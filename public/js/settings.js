@@ -10,15 +10,20 @@ window.addEventListener('DOMContentLoaded', async () => {
     }
 
     try {
-        const res = await fetch(`/user/${encodeURIComponent(username)}/settings`, { headers: { 'Authorization': `Bearer ${token}` }});
-        const parsed = await res.json();
+        const resSets = await fetch(`/user/${encodeURIComponent(username)}/settings`, { headers: { 'Authorization': `Bearer ${token}` }});
+        const parsedSets = await resSets.json();
+        const resUserInfo = await fetch(`/user/${encodeURIComponent(username)}`);
+        const parsedUserInfo = await resUserInfo.json();
 
         const themeOpt = document.getElementById('settings-theme');
         themeOpt.style.cursor = 'pointer';
+        const bioOpt = document.getElementById('settings-bio');
+        bioOpt.style.cursor = 'pointer';
 
         themeOpt.addEventListener('click', async(e) => {
             e.preventDefault();
-            document.getElementById('settings-main').innerHTML = `Current theme:<br><br><input id="color-swatch" type="color" disabled value="#${parsed.theme}"><br><br>Pick a new color for your UI!<br><br><form id="settings-form"><input id="color-picker" type="color"><br><br><button type="submit">Save settings!</button></form>`;
+            document.getElementById('settings-main').innerHTML = `Current theme:<br><br><input id="color-swatch" type="color" disabled value="#${parsedSets.theme}"><br><br>Pick a new color for your UI!<br>`;
+            document.getElementById('settings-form').innerHTML = '<input id="color-picker" type="color"><br><br><button id="settings-submit-btn" type="submit">Save settings</button>';
 
             document.getElementById('settings-form').addEventListener('submit', async(e) => {
                 e.preventDefault();
@@ -33,6 +38,26 @@ window.addEventListener('DOMContentLoaded', async () => {
                 alert('Theme updated!');
                 updateUIforSettings();
                 document.getElementById('color-swatch').value = '#' + newTheme;
+            });
+        });
+
+        bioOpt.addEventListener('click', async(e) => {
+            e.preventDefault();
+            document.getElementById('settings-main').innerHTML = `Current bio:<br><br><strong>${parsedUserInfo.bio}</strong><br><br>Enter new bio: `;
+            document.getElementById('settings-form').innerHTML = '<input id="bio-input" type="text"><button id="settings-submit-btn" type="submit">Save settings</button>';
+
+            document.getElementById('settings-form').addEventListener('submit', async(e) => {
+                e.preventDefault();
+                const newBio = document.getElementById('bio-input').value;
+                const res = await fetch(`/user/${encodeURIComponent(username)}/settings?bio=${newBio}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.message || res.status);
+                }
+                alert('Bio updated!');
+                window.location.href = window.location.pathname;
             });
         });
     } catch(err) {
