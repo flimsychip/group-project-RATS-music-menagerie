@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelector('.bubble.b5'),
   ];
 
-  center.innerHTML = `Results for<br><strong>${query}</strong>`;
+  center.innerHTML = `${type} results for<br>${query}`;
 
   try {
     const res = await fetch(`/search?q=${encodeURIComponent(query)}&type=${encodeURIComponent(type)}`);
@@ -22,9 +22,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       bubbles.forEach((bubble, i) => {
         bubble.innerHTML = `<img id="bubble-img" src="${items[i].images[0].url}"><strong>${items[i].name}</strong>${items[i].artists.map(a=>a.name).join(', ')}`;
       });
-    } else {
+    } else if(type == "track") {
       bubbles.forEach((bubble, i) => {
-        bubble.innerHTML = 'songs not pooping implemented yet seal gif';
+        bubble.innerHTML = `<img id="bubble-img" src="${items[i].album.images[0].url}"><strong>${items[i].name}</strong>${items[i].artists.map(a=>a.name).join(', ')}`;
       });
     }
   } catch(err) {

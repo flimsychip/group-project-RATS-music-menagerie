@@ -99,17 +99,11 @@ function generalSetup() {
   // setup random
   document.getElementById('random').addEventListener('click', async (event) => {
     event.preventDefault();
-    document.getElementById('results').innerHTML = 'Loading…';
-
-    try {
-      const res = await fetch('/search/random');
-      const items = await res.json();
-
-      // FIXME: do stuff
-      document.getElementById('results').innerHTML = 'not implemented yet';
-    } catch(err) {
-      alert(`Error: ${err.message}`);
-    }
+    let words = ['cat', 'dog', 'bird', 'hamster', 'toucan', 'parrot', 'love', 'oliver', 'seal', 'hammy', 'ladybug', 'beetle', 'bug', 'burger', 'webdev', 'game', 'classical', 'poop', 'reggae', 'rock', 'jpop', 'indie', 'cookie', 'baby', 'heart', 'night', 'time', 'girl', 'dance', 'life', 'dream', 'world', 'music', 'rain', 'fire', 'sky', 'light', 'dark', 'wind', 'summer', 'moon', 'star', 'home', 'goodbye', 'forever', 'feel', 'alone', 'hope', 'mind', 'road', 'wild', 'dreams', 'tool', 'math', 'bolero', 'yearn', 'hardcore', 'hxc', 'fish', 'coyote', 'bad', 'good', 'she', 'he'];
+    let randWord = words[Math.floor(Math.random() * words.length)];
+    let offset = Math.floor(Math.random() * 1000);
+    let type = (Math.floor(Math.random() * 2) == 0) ? 'album' : 'track';
+    window.location.href = `/pages/search_result.html?q=${randWord}&type=${encodeURIComponent(type)}&offset=${offset}`;
   });
 }
 
