@@ -61,6 +61,20 @@ router.get('/:username/settings', authJwt, (req, res) => {
     });
 });
 
+router.get('/:username/history', (req, res) => {
+    const type = req.query.type;
+    pool.query('select id from users where username = ?', [req.params.username], (err, results) => {
+        if(err) return res.status(500).json({ message: 'Error with database query' });
+        const userID = results[0].id;
+
+        pool.query('select * from history where user_id = ? and query_type = ?', [userID, type], (err, results) => {
+            if (err) return res.status(500).json({ message: 'Error with database query' });
+            if (results.length === 0) return res.status(404).json({ message: 'User not found' });
+            res.json(results);
+        });
+    });
+});
+
 // FIXME: LISTS NOT IN DB YET
 router.get('/:username/lists', authJwt, (req, res) => {
 });
