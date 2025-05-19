@@ -97,7 +97,7 @@ body {
   margin: 0;
   padding: 0;
   height: 100vh;
-  background-image: url("../img/bg1.png");
+  background-image: url("/imgs/bg1.png");
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -179,6 +179,13 @@ body {
 .search-bar {
   margin: 20px auto;
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-bar form {
+  display: contents;
 }
 
 .search-bar input {
