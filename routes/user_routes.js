@@ -31,9 +31,9 @@ router.get('/:username', (req, res) => {
 router.get('/:username/settings', authJwt, (req, res) => {
     const theme = req.query.theme;
     const bio = req.query.bio;
+    const pfp = req.query.pfp;
     pool.query('select id from users where username = ?', [req.params.username], (err, results) => {
         if(err) return res.status(500).json({ message: 'Error with database query' });
-
         const userID = results[0].id;
 
         if(theme) {
@@ -43,6 +43,11 @@ router.get('/:username/settings', authJwt, (req, res) => {
             });
         } else if(bio) {
             pool.query('update users set bio = ? where username = ?', [bio, req.params.username], (err) => {
+                if(err) return res.status(500).json({ message: 'Error with database query' });
+                res.json({success: true});
+            });
+        } else if(pfp) {
+            pool.query('update users set pfp = ? where username = ?', [pfp, req.params.username], (err) => {
                 if(err) return res.status(500).json({ message: 'Error with database query' });
                 res.json({success: true});
             });

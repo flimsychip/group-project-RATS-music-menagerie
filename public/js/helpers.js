@@ -94,6 +94,7 @@ function generalSetup() {
       }
     } else {
       updateUIforLogin(username);
+      logout();
     }
     profileToggle();
   });

@@ -19,6 +19,8 @@ window.addEventListener('DOMContentLoaded', async () => {
         themeOpt.style.cursor = 'pointer';
         const bioOpt = document.getElementById('settings-bio');
         bioOpt.style.cursor = 'pointer';
+        const pfpOpt = document.getElementById('settings-pfp');
+        pfpOpt.style.cursor = 'pointer';
 
         themeOpt.addEventListener('click', async(e) => {
             e.preventDefault();
@@ -58,6 +60,26 @@ window.addEventListener('DOMContentLoaded', async () => {
                 }
                 alert('Bio updated!');
                 window.location.href = window.location.pathname;
+            });
+        });
+
+        pfpOpt.addEventListener('click', async(e) => {
+            e.preventDefault();
+            document.getElementById('settings-main').innerHTML = `Current avatar:<br><br><img class="logo" src="${parsedUserInfo.pfp}"><br><br>Enter url for new avatar (must be publically accessible or on your local): `;
+            document.getElementById('settings-form').innerHTML = '<input id="pfp-input" type="url"><button id="settings-submit-btn" type="submit">Save settings</button>';
+
+            document.getElementById('settings-form').addEventListener('submit', async(e) => {
+                e.preventDefault();
+                const newPfp = document.getElementById('pfp-input').value;
+                const res = await fetch(`/user/${encodeURIComponent(username)}/settings?pfp=${newPfp}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.message || res.status);
+                }
+                alert('Avatar updated!');
+                updateUIforLogin();
             });
         });
     } catch(err) {
