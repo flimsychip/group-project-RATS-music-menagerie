@@ -21,11 +21,23 @@ const pool = mysql.createPool({
 router.use(bodyParser.json());
 
 router.get('/:username', (req, res) => {
-    const username = req.params.username;
-    pool.query('select bio, pfp from users where username = ?', [username], (err, results) => {
+    pool.query('select id, bio, pfp from users where username = ?', [req.params.username], (err, results) => {
         if (err) return res.status(500).json({ message: 'Error with database query' });
         if (results.length === 0) return res.status(404).json({ message: 'User not found' });
         res.json(results[0]);
+    });
+});
+
+router.get('/:username/settings', authJwt, (req, res) => {
+    pool.query('select id from users where username = ?', [req.params.username], (err, results) => {
+        if(err) return res.status(500).json({ message: 'Error with database query' });
+
+        const userID = results[0].id;
+        pool.query('select theme from settings where user_id = ?', [userID], (err, results) => {
+            if (err) return res.status(500).json({ message: 'Error with database query' });
+            if (results.length === 0) return res.status(404).json({ message: 'User not found' });
+            res.json(results[0]);
+        });
     });
 });
 
@@ -33,16 +45,6 @@ router.get('/:username', (req, res) => {
 router.get('/:username/lists', authJwt, (req, res) => {
     // const username = req.params.username;
     // pool.query('select lists from users where username = ?', [username], (err, results) => {
-    //     if (err) return res.status(500).json({ message: 'Error with database query' });
-    //     if (results.length === 0) return res.status(404).json({ message: 'User not found' });
-    //     res.json(results[0]);
-    // });
-});
-
-// FIXME: SETTINGS NOT IN DB YET
-router.get('/:username/settings', authJwt, (req, res) => {
-    // const username = req.params.username;
-    // pool.query('select settings from users where username = ?', [username], (err, results) => {
     //     if (err) return res.status(500).json({ message: 'Error with database query' });
     //     if (results.length === 0) return res.status(404).json({ message: 'User not found' });
     //     res.json(results[0]);

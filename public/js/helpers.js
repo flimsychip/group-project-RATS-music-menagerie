@@ -1,6 +1,7 @@
 function isLoggedIn() {
     const token = localStorage.getItem('token');
-    return token != null;
+    const username = localStorage.getItem('username');
+    return (token != null && username != null);
 }
 
 function logout() {
@@ -10,7 +11,7 @@ function logout() {
     window.location.href = '/pages/login.html';
 }
 
-function updateUIforLogin(username = null, pfpUrl = null) {
+function updateUIforLogin(username = null, userID = null, pfpUrl = null) {
     const loginButton = document.getElementById('login-button');
     const profileButton = document.querySelector('.profile-wrapper');
 
@@ -40,10 +41,6 @@ function updateUIforLogin(username = null, pfpUrl = null) {
             e.preventDefault();
             logout();
         });
-
-        // fix with pull from settings
-        const navbar = document.querySelector('.navbar');
-        navbar.style.backgroundColor = '#000000';
     } else {
         loginButton.style.display = 'block';
         profileButton.style.display = 'none';
@@ -67,17 +64,29 @@ function profileToggle() {
   });
 }
 
+async function updateUIforSettings() {
+  const token = localStorage.getItem('token');
+  const username = localStorage.getItem('username');
+  try {
+    const res = await fetch(`/user/${encodeURIComponent(username)}/settings`, { headers: { 'Authorization': `Bearer ${token}` }});
+    const parsed = await res.json();
+    document.querySelector('.navbar').style.backgroundColor = '#' + parsed.theme;
+    console.log('changing theme to ' + parsed.theme);
+  } catch(err) {
+    console.error('Error: ', err);
+  }
+}
+
 function generalSetup() {
   // switch login/signup button with pfp button
   window.addEventListener('DOMContentLoaded', async() => {
-    const token = localStorage.getItem('token');
     const username = localStorage.getItem('username');
-
-    if(token && username) {
+    if(isLoggedIn()) {
       try {
         const res = await fetch(`/user/${username}`);
         const info = await res.json();
-        updateUIforLogin(username, info.pfp);
+        updateUIforLogin(username, info.id, info.pfp);
+        await updateUIforSettings();
       } catch(err) {
         console.error('Error: ', err);
         updateUIforLogin(username);
