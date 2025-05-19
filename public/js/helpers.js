@@ -71,6 +71,8 @@ async function updateUIforSettings() {
     const res = await fetch(`/user/${encodeURIComponent(username)}/settings`, { headers: { 'Authorization': `Bearer ${token}` }});
     const parsed = await res.json();
     document.querySelector('.navbar').style.backgroundColor = '#' + parsed.theme;
+    document.querySelector('.dropbtn').style.backgroundColor = '#' + parsed.theme;
+    document.querySelector('.landing').style.color = '#' + parsed.theme;
   } catch(err) {
     console.error('Error: ', err);
   }
@@ -92,6 +94,7 @@ function generalSetup() {
       }
     } else {
       updateUIforLogin(username);
+      logout();
     }
     profileToggle();
   });
@@ -99,17 +102,33 @@ function generalSetup() {
   // setup random
   document.getElementById('random').addEventListener('click', async (event) => {
     event.preventDefault();
-    document.getElementById('results').innerHTML = 'Loading…';
-
-    try {
-      const res = await fetch('/search/random');
-      const items = await res.json();
-
-      // FIXME: do stuff
-      document.getElementById('results').innerHTML = 'not implemented yet';
-    } catch(err) {
-      alert(`Error: ${err.message}`);
-    }
+    let words = ['cat', 'dog', 'bird', 'hamster', 'toucan', 'love', 'oliver', 'seal', 'hammy', 'ladybug', 
+      'beetle', 'bug', 'burger', 'webdev', 'game', 'classical', 'poop', 'reggae', 'rock', 'jpop', 'indie', 
+      'cookie', 'math', 'bolero', 'yearn', 'hxc', 'fish', 'coyote', 'bad', 'good', 'she', 
+      'he', 'pokemon', 'gurt', 'yo', 'purple mountains', 'billy joel', 'chet baker', 'el cuarteto de nos', 'mac miller', 'mf doom',
+      'frank sinatra', 'steel pulse', 'andre nickatina', 'sade', 'king gizz', 'los enanitos verdes', 
+      'the smiths', 'sublime', 'tsol', 'dead kennedys', 'misfits', 'agent orange', 'descendents', 
+      'circle jerks', 'operation ivy', 'black flag', 'adolescents', 'germs', 'butthole surfers', 'minutemen', 
+      'crass', 'bad brains', 'patti smith', 'fugazi', 'elliot smith', 'zulu', 'wire', 'los crudos', 
+      'dean martin', 'bobby darin', 'modern baseball', 'sports', 'townes van zandt', 'jerry jeff walker', 
+      'silver jews', 'vashti bunyan', 'natalia lafourcade', 'kishi bashi', 'ween', 'angelo badalamenti', 
+      'built to spill', 'bill callahan', 'bob seger', 'bill withers', 'sun kil moon', 'yo la tengo', 
+      'schoolboy q', 'laufey', 'john coltrane', 'miles davis', 'roy orbison', 'glenn miller', 'northstar', 
+      'merchant ships', 'origami angel', 'foxtails', 'midwest pen pals', 'orchid', 'daniel johnston', 
+      'sufjan stevens', 'snowing', 'capn jazz', 'modest mouse', 'mom jeans', 'car seat headrest', 
+      'joyce manor', 'free throw', 'jim croce', 'francoise hardy', 'nico play', 'guty cardenas', 'al martino', 
+      'sun ra', 'tool', 'mulatu astatke', 'jeff buckley', 'david bowie', 'dean blunt', 
+      'the streets', 'the strokes', 'swans', 'radiohead', 'tyler the creator', 'mazzy star', 'kali uchis', 
+      'sign crushes motorist', 'neutral milk hotel', 'yung lean', 'bladee', 'red hot chili peppers', 
+      'al green', 'luiz bonfa', 'jeff rosenstock', 'velvet underground', 'creedence clearwater revival', 
+      'glen campbell', 'thee sacred souls', 'bobby womack', 'jamiroquai', 'bob marley', '311', 'van morrison', 
+      'madvillain', 'king geedorah', 'willie nelson', 'the doors', 'jay electronica', 'chancho en piedra', 
+      'odisseo', 'kodak black', 'simon and garfunkel', 'everclear', 'vaundy', 'roger miller', 'los bunkers', 
+      'smog', 'frank zappa', 'billy boyo'];
+    let randWord = words[Math.floor(Math.random() * words.length)];
+    let offset = Math.floor(Math.random() * 1000);
+    let type = (Math.floor(Math.random() * 2) == 0) ? 'album' : 'track';
+    window.location.href = `/pages/search_result.html?q=${randWord}&type=${encodeURIComponent(type)}&offset=${offset}`;
   });
 }
 

@@ -41,9 +41,4 @@ router.get('/', async (req, res) => {
   }
 });
 
-router.get('/random', async(req, res) => {
-    // FIX: do stuff
-    res.json({ success: true });
-});
-
 module.exports = router;

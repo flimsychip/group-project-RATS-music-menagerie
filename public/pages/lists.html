@@ -19,7 +19,95 @@
 </head>
 
 <body>
-    hello lists html is not created yet
-    <script src="/js/lists.js"></script>
+    <div class="navbar">
+        <div class="menu-icon">&#9776;</div>
+        <img class="logo" src="/imgs/RAT-LOGO.png">
+        <div class="login-button" id="login-button"><a href="/pages/login.html">Log in / Sign up</a></div>
+        <div class="profile-wrapper" style="display: none">
+            <div class="profile-icon"></div>
+            <div class="profile-menu">
+                <a href="#" id="profile-lists">Lists</a><br>
+                <a href="#" id="profile-settings">Settings</a><br>
+                <a href="#" id="logout-button">Log out</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-links">
+        <a href="/pages/index.html">HOME</a>
+        <a href="/pages/history.html">HISTORY</a>
+        <a href="#" id="random">RANDOM</a>
+        <a href="/pages/FAQ.html">FAQ</a>
+        <a href="/pages/about.html">ABOUT</a>
+    </div> 
+
+    <div class="sort-controls">
+    <label for="sort-select">Sort by
+        <select id="sort-select">
+        <option>Recently created</option>
+        <option>A-Z</option>
+        <option>Z-A</option>
+        <!-- Add other sort options as needed -->
+        </select>
+    </label>
+
+    <label>
+        Public
+        <input type="checkbox">
+    </label>
+    </div>
+
+  <div class="lists-container">
+    <div class="list-card">
+      <div class="list-header">
+        <input type="checkbox" class="star-toggle" id="star1">
+        <label for="star1" class="star">☆</label>
+        <span class="list-title">Name</span>
+        <span class="dots">⋯</span>
+      </div>
+      <div class="list-description">
+        Description
+        <ul class="list-items">
+          <li>Item 1</li>
+          <li>Item 2</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="list-card">
+      <div class="list-header">
+        <input type="checkbox" class="star-toggle" id="star2" checked>
+        <label for="star2" class="star">☆</label>
+        <span class="list-title">Name</span>
+        <span class="dots">⋯</span>
+      </div>
+      <div class="list-description">
+        Description
+        <ul class="list-items">
+          <li>Item A</li>
+          <li>Item B</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="list-card">
+      <div class="list-header">
+        <input type="checkbox" class="star-toggle" id="star3">
+        <label for="star3" class="star">☆</label>
+        <span class="list-title">For Later</span>
+        <span class="dots">⋯</span>
+      </div>
+      <div class="list-description">
+        Default list
+        <ul class="list-items">
+          <li>Watch this</li>
+          <li>Save that</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+<script src="/js/helpers.js"></script>
+<script src="/js/lists.js"></script>
 </body>
 </html>

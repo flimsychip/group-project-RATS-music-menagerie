@@ -2,6 +2,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   const params = new URLSearchParams(window.location.search);
   const query = params.get('q');
   const type = params.get('type');
+  renderBubbles(query, type);
+});
+
+let loading = false;
+async function renderBubbles(query, type) {
+  if(loading) return;
+  loading = true;
 
   const center = document.querySelector('.bubble.center');
   const bubbles = [
@@ -11,25 +18,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelector('.bubble.b4'),
     document.querySelector('.bubble.b5'),
   ];
-
-  center.innerHTML = `Results for<br><strong>${query}</strong>`;
+  center.innerHTML = `${type} results for<br>${query}`;
 
   try {
     const res = await fetch(`/search?q=${encodeURIComponent(query)}&type=${encodeURIComponent(type)}`);
     const items = await res.json();
 
-    if(type == "album") {
-      bubbles.forEach((bubble, i) => {
+    bubbles.forEach((bubble, i) => {
+      bubble.style.cursor = 'pointer';
+      bubble.style.transform = `translate(${(Math.random() * 30) - 15}%, ${(Math.random() * 30) - 15}%)`;
+      if(type == "album") {
         bubble.innerHTML = `<img id="bubble-img" src="${items[i].images[0].url}"><strong>${items[i].name}</strong>${items[i].artists.map(a=>a.name).join(', ')}`;
-      });
-    } else {
-      bubbles.forEach((bubble, i) => {
-        bubble.innerHTML = 'songs not pooping implemented yet seal gif';
-      });
-    }
+      }
+      else if(type == "track") {
+        bubble.innerHTML = `<img id="bubble-img" src="${items[i].album.images[0].url}"><strong>${items[i].name}</strong>${items[i].artists.map(a=>a.name).join(', ')}`;
+      }
+      bubble.onclick = () => {
+        renderBubbles(items[i].name, type);
+      };
+    });
   } catch(err) {
     console.error('Error: ', err);
     center.textContent = 'Error loading results';
     bubbles.forEach(b => b.style.display = 'none');
   }
-});
+  
+  loading = false;
+}
