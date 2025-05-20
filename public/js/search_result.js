@@ -17,6 +17,11 @@ async function renderBubbles(query, type) {
     document.querySelector('.bubble.b3'),
     document.querySelector('.bubble.b4'),
     document.querySelector('.bubble.b5'),
+    document.querySelector('.bubble.b6'),
+    document.querySelector('.bubble.b7'),
+    document.querySelector('.bubble.b8'),
+    document.querySelector('.bubble.b9'),
+    document.querySelector('.bubble.b10'),
   ];
   center.innerHTML = `${type} results for<br>${query}`;
 
