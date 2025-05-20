@@ -334,12 +334,12 @@ li {
 }
 
 /* Outer bubbles */
-.b1 { top: 15%; left: 15%; }  
-.b2 { top: 15%; left: 65%; } 
-.b3 { top: 70%; left: 10%; }  
-.b4 { top: 70%; left: 55%; }  
-.b5 { top: 35%; left: 85%; }  
-.b6 { top: 75%; left: 35%; } 
+.b1 { top: 15%; left: 15%; }
+.b2 { top: 15%; left: 65%; }
+.b3 { top: 70%; left: 10%; }
+.b4 { top: 70%; left: 55%; } 
+.b5 { top: 35%; left: 85%; }
+.b6 { top: 75%; left: 35%; }
 .b7 { top: 0%; left: 80%; }
 .b8 { top: 50%; left: 25%; }
 .b9 { top: 75%; left: 80%; }
